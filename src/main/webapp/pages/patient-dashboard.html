@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - MedCare Hospital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <button class="btn btn-ghost btn-icon" onclick="toggleMobileSidebar()" style="display: none;" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="../index.html" class="navbar-brand">
+                <i class="fas fa-heartbeat"></i> MedCare
+            </a>
+        </div>
+        <div class="navbar-actions">
+            <div class="search-box" style="position: relative;">
+                <input type="text" placeholder="Search..." style="padding: 0.5rem 1rem 0.5rem 2.5rem; border: 1px solid var(--border); border-radius: var(--radius); width: 250px; background: var(--background);">
+                <i class="fas fa-search" style="position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+            </div>
+            <button class="btn btn-ghost btn-icon" onclick="toggleNotifications()" style="position: relative;">
+                <i class="fas fa-bell"></i>
+                <span style="position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; background: var(--danger); color: white; border-radius: 50%; font-size: 0.625rem; display: flex; align-items: center; justify-content: center;">3</span>
+            </button>
+            <div style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer; padding: 0.25rem 0.75rem; border-radius: var(--radius); transition: var(--transition);" onmouseover="this.style.background='var(--background)'" onmouseout="this.style.background='transparent'">
+                <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.875rem;">AJ</div>
+                <div style="text-align: left;">
+                    <div style="font-weight: 600; font-size: 0.875rem;">Alice Johnson</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);">Patient</div>
+                </div>
+                <i class="fas fa-chevron-down" style="font-size: 0.75rem; color: var(--text-muted);"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notification-panel">
+        <div class="notification-panel-header">
+            <h3 style="font-size: 1.125rem; font-weight: 600;">Notifications</h3>
+            <button class="btn btn-ghost btn-sm" onclick="toggleNotifications()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="notification-list">
+            <div class="notification-item unread">
+                <div class="notif-icon appointment"><i class="fas fa-calendar-check"></i></div>
+                <div class="notif-content">
+                    <h5>Appointment Confirmed</h5>
+                    <p>Your appointment with Dr. Smith has been confirmed for tomorrow at 10:00 AM</p>
+                    <div class="notif-time">2 hours ago</div>
+                </div>
+            </div>
+            <div class="notification-item unread">
+                <div class="notif-icon reminder"><i class="fas fa-bell"></i></div>
+                <div class="notif-content">
+                    <h5>Medication Reminder</h5>
+                    <p>Time to take your evening medication</p>
+                    <div class="notif-time">5 hours ago</div>
+                </div>
+            </div>
+            <div class="notification-item">
+                <div class="notif-icon general"><i class="fas fa-heart"></i></div>
+                <div class="notif-content">
+                    <h5>Health Tip</h5>
+                    <p>Stay hydrated! Drink at least 8 glasses of water daily.</p>
+                    <div class="notif-time">1 day ago</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-menu">
+                <div class="menu-label">Main Menu</div>
+                <a href="patient-dashboard.html" class="menu-item active">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+                <a href="book-appointment.html" class="menu-item">
+                    <i class="fas fa-calendar-plus"></i> Book Appointment
+                </a>
+                <a href="medical-records.html" class="menu-item">
+                    <i class="fas fa-file-medical"></i> Medical Records
+                </a>
+                <a href="billing.html" class="menu-item">
+                    <i class="fas fa-file-invoice-dollar"></i> Billing
+                </a>
+                <div class="menu-label">Account</div>
+                <a href="settings.html" class="menu-item">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+                <a href="login.html" class="menu-item" style="color: var(--danger);">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Welcome back, Alice!</h1>
+                    <p style="color: var(--text-secondary);">Here's what's happening with your health today.</p>
+                </div>
+                <a href="book-appointment.html" class="btn btn-primary">
+                    <i class="fas fa-calendar-plus"></i> Book Appointment
+                </a>
+            </div>
+
+            <!-- Dashboard Cards -->
+            <div class="dashboard-grid">
+                <div class="dash-card">
+                    <div class="card-header">
+                        <div class="card-icon blue"><i class="fas fa-calendar-check"></i></div>
+                        <div class="trend up"><i class="fas fa-arrow-up"></i> 12%</div>
+                    </div>
+                    <h3>3</h3>
+                    <p>Upcoming Appointments</p>
+                </div>
+                <div class="dash-card">
+                    <div class="card-header">
+                        <div class="card-icon green"><i class="fas fa-file-medical"></i></div>
+                        <div class="trend up"><i class="fas fa-arrow-up"></i> 8%</div>
+                    </div>
+                    <h3>12</h3>
+                    <p>Medical Records</p>
+                </div>
+                <div class="dash-card">
+                    <div class="card-header">
+                        <div class="card-icon yellow"><i class="fas fa-file-invoice-dollar"></i></div>
+                        <div class="trend down"><i class="fas fa-arrow-down"></i> 5%</div>
+                    </div>
+                    <h3>$2,450</h3>
+                    <p>Total Bills</p>
+                </div>
+                <div class="dash-card">
+                    <div class="card-header">
+                        <div class="card-icon red"><i class="fas fa-bell"></i></div>
+                    </div>
+                    <h3>3</h3>
+                    <p>Notifications</p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;">
+                <!-- Recent Appointments -->
+                <div class="content-card">
+                    <div class="card-title">
+                        <span>Recent Appointments</span>
+                        <a href="book-appointment.html" class="btn btn-sm btn-ghost">View All</a>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="table-user">
+                                        <div class="avatar">JS</div>
+                                        <div class="user-info">
+                                            <h5>Dr. John Smith</h5>
+                                            <span>Cardiologist</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Tomorrow</td>
+                                <td>10:00 AM</td>
+                                <td><span class="badge-status confirmed">Confirmed</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="table-user">
+                                        <div class="avatar">SJ</div>
+                                        <div class="user-info">
+                                            <h5>Dr. Sarah Johnson</h5>
+                                            <span>Neurologist</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Jul 30</td>
+                                <td>11:30 AM</td>
+                                <td><span class="badge-status pending">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="table-user">
+                                        <div class="avatar">EB</div>
+                                        <div class="user-info">
+                                            <h5>Dr. Emily Brown</h5>
+                                            <span>Pediatrician</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Jul 28</td>
+                                <td>09:00 AM</td>
+                                <td><span class="badge-status confirmed">Confirmed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Calendar Widget -->
+                <div>
+                    <div class="calendar-widget">
+                        <div class="calendar-header">
+                            <button><i class="fas fa-chevron-left"></i></button>
+                            <h4 id="calendar-month">July 2026</h4>
+                            <button><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-grid">
+                            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 0;">
+                                <div class="day-name">Sun</div>
+                                <div class="day-name">Mon</div>
+                                <div class="day-name">Tue</div>
+                                <div class="day-name">Wed</div>
+                                <div class="day-name">Thu</div>
+                                <div class="day-name">Fri</div>
+                                <div class="day-name">Sat</div>
+                            </div>
+                            <div id="calendar-days" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 0;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Health Tips -->
+                    <div class="content-card mt-3">
+                        <div class="card-title">Health Tips</div>
+                        <div class="card-body">
+                            <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-light);">
+                                <div style="width: 36px; height: 36px; border-radius: 8px; background: var(--success-bg); display: flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0;"><i class="fas fa-tint"></i></div>
+                                <div>
+                                    <h5 style="font-size: 0.875rem; font-weight: 600;">Stay Hydrated</h5>
+                                    <p style="font-size: 0.813rem; color: var(--text-secondary);">Drink at least 8 glasses of water daily</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-light);">
+                                <div style="width: 36px; height: 36px; border-radius: 8px; background: var(--primary-bg); display: flex; align-items: center; justify-content: center; color: var(--primary); flex-shrink: 0;"><i class="fas fa-running"></i></div>
+                                <div>
+                                    <h5 style="font-size: 0.875rem; font-weight: 600;">Exercise Regularly</h5>
+                                    <p style="font-size: 0.813rem; color: var(--text-secondary);">30 minutes of exercise daily</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                                <div style="width: 36px; height: 36px; border-radius: 8px; background: var(--warning-bg); display: flex; align-items: center; justify-content: center; color: var(--warning); flex-shrink: 0;"><i class="fas fa-moon"></i></div>
+                                <div>
+                                    <h5 style="font-size: 0.875rem; font-weight: 600;">Get Enough Sleep</h5>
+                                    <p style="font-size: 0.813rem; color: var(--text-secondary);">7-8 hours of quality sleep</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    <script src="../js/main.js"></script>
+</body>
+</html>

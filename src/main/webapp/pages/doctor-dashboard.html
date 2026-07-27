@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - MedCare Hospital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <button class="btn btn-ghost btn-icon" onclick="toggleMobileSidebar()"><i class="fas fa-bars"></i></button>
+            <a href="../index.html" class="navbar-brand"><i class="fas fa-heartbeat"></i> MedCare</a>
+        </div>
+        <div class="navbar-actions">
+            <button class="btn btn-ghost btn-icon" onclick="toggleNotifications()" style="position: relative;">
+                <i class="fas fa-bell"></i>
+                <span style="position:absolute;top:4px;right:4px;width:18px;height:18px;background:var(--danger);color:white;border-radius:50%;font-size:0.625rem;display:flex;align-items:center;justify-content:center;">2</span>
+            </button>
+            <button class="btn btn-ghost btn-icon" onclick="toggleDarkMode()"><i class="fas fa-moon"></i></button>
+            <div style="display:flex;align-items:center;gap:0.75rem;cursor:pointer;padding:0.25rem 0.75rem;border-radius:var(--radius);">
+                <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:0.875rem;">JS</div>
+                <div>
+                    <div style="font-weight:600;font-size:0.875rem;">Dr. John Smith</div>
+                    <div style="font-size:0.75rem;color:var(--text-secondary);">Cardiologist</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="notification-panel" id="notification-panel">
+        <div class="notification-panel-header">
+            <h3 style="font-size:1.125rem;font-weight:600;">Notifications</h3>
+            <button class="btn btn-ghost btn-sm" onclick="toggleNotifications()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="notification-list">
+            <div class="notification-item unread">
+                <div class="notif-icon appointment"><i class="fas fa-calendar-check"></i></div>
+                <div class="notif-content"><h5>New Appointment</h5><p>Alice Johnson booked an appointment for tomorrow</p><div class="notif-time">30 min ago</div></div>
+            </div>
+            <div class="notification-item">
+                <div class="notif-icon general"><i class="fas fa-file-medical"></i></div>
+                <div class="notif-content"><h5>Lab Results Ready</h5><p>Lab results for patient Bob Martinez are available</p><div class="notif-time">2 hours ago</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-menu">
+                <div class="menu-label">Main</div>
+                <a href="doctor-dashboard.html" class="menu-item active"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a href="book-appointment.html" class="menu-item"><i class="fas fa-calendar-check"></i> Appointments</a>
+                <a href="medical-records.html" class="menu-item"><i class="fas fa-file-medical"></i> Medical Records</a>
+                <a href="patients.html" class="menu-item"><i class="fas fa-users"></i> Patients</a>
+                <div class="menu-label">Account</div>
+                <a href="settings.html" class="menu-item"><i class="fas fa-cog"></i> Settings</a>
+                <a href="login.html" class="menu-item" style="color:var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Good Morning, Dr. Smith!</h1>
+                    <p style="color:var(--text-secondary);">Here's your schedule for today.</p>
+                </div>
+                <div style="display:flex;gap:0.75rem;">
+                    <button class="btn btn-secondary"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dash-card">
+                    <div class="card-header">
+                        <div class="card-icon blue"><i class="fas fa-calendar-check"></i></div>
+                    </div>
+                    <h3>8</h3>
+                    <p>Today's Appointments</p>
+                </div>
+                <div class="dash-card">
+                    <div class="card-header">
+                        <div class="card-icon green"><i class="fas fa-check-circle"></i></div>
+                    </div>
+                    <h3>5</h3>
+                    <p>Completed</p>
+                </div>
+                <div class="dash-card">
+                    <div class="card-header">
+                        <div class="card-icon yellow"><i class="fas fa-clock"></i></div>
+                    </div>
+                    <h3>3</h3>
+                    <p>Pending</p>
+                </div>
+                <div class="dash-card">
+                    <div class="card-header">
+                        <div class="card-icon purple"><i class="fas fa-users"></i></div>
+                    </div>
+                    <h3>245</h3>
+                    <p>Total Patients</p>
+                </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;">
+                <!-- Today's Schedule -->
+                <div class="content-card">
+                    <div class="card-title"><span>Today's Schedule</span></div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="time">09:00 AM - 09:30 AM</div>
+                                <div class="content">
+                                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                                        <div>
+                                            <h5>Alice Johnson</h5>
+                                            <p>Annual heart checkup</p>
+                                        </div>
+                                        <span class="badge-status completed">Completed</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">10:00 AM - 10:30 AM</div>
+                                <div class="content">
+                                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                                        <div>
+                                            <h5>Bob Martinez</h5>
+                                            <p>Chest pain consultation</p>
+                                        </div>
+                                        <span class="badge-status confirmed">In Progress</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">11:00 AM - 11:30 AM</div>
+                                <div class="content">
+                                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                                        <div>
+                                            <h5>Carol Taylor</h5>
+                                            <p>Follow-up consultation</p>
+                                        </div>
+                                        <span class="badge-status pending">Upcoming</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">02:00 PM - 02:30 PM</div>
+                                <div class="content">
+                                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                                        <div>
+                                            <h5>David Lee</h5>
+                                            <p>ECG review</p>
+                                        </div>
+                                        <span class="badge-status pending">Upcoming</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">03:00 PM - 03:30 PM</div>
+                                <div class="content">
+                                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                                        <div>
+                                            <h5>Eva Green</h5>
+                                            <p>Post-surgery follow-up</p>
+                                        </div>
+                                        <span class="badge-status pending">Upcoming</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions & Patient History -->
+                <div>
+                    <div class="content-card mb-3">
+                        <div class="card-title"><span>Quick Actions</span></div>
+                        <div class="card-body">
+                            <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                                <button class="btn btn-primary w-full" style="width:100%;"><i class="fas fa-plus"></i> Add Prescription</button>
+                                <button class="btn btn-secondary w-full" style="width:100%;"><i class="fas fa-file-medical"></i> New Medical Record</button>
+                                <button class="btn btn-secondary w-full" style="width:100%;"><i class="fas fa-lab"></i> Order Lab Test</button>
+                                <button class="btn btn-accent w-full" style="width:100%;"><i class="fas fa-video"></i> Start Video Call</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-card">
+                        <div class="card-title"><span>Patient History</span></div>
+                        <div class="card-body">
+                            <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                                <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem;background:var(--background);border-radius:var(--radius);">
+                                    <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:0.75rem;">AJ</div>
+                                    <div style="flex:1;"><div style="font-weight:500;font-size:0.875rem;">Alice Johnson</div><div style="font-size:0.75rem;color:var(--text-secondary);">Last visit: Today</div></div>
+                                    <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:0.75rem;"></i>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem;background:var(--background);border-radius:var(--radius);">
+                                    <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#F59E0B,#D97706);display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:0.75rem;">BM</div>
+                                    <div style="flex:1;"><div style="font-weight:500;font-size:0.875rem;">Bob Martinez</div><div style="font-size:0.75rem;color:var(--text-secondary);">Last visit: Jul 20</div></div>
+                                    <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:0.75rem;"></i>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem;background:var(--background);border-radius:var(--radius);">
+                                    <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#EF4444,#DC2626);display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:0.75rem;">CT</div>
+                                    <div style="flex:1;"><div style="font-weight:500;font-size:0.875rem;">Carol Taylor</div><div style="font-size:0.75rem;color:var(--text-secondary);">Last visit: Jul 18</div></div>
+                                    <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:0.75rem;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    <script src="../js/main.js"></script>
+</body>
+</html>

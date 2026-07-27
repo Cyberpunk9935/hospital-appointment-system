@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - MedCare Hospital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <a href="../index.html" class="navbar-brand"><i class="fas fa-heartbeat"></i> MedCare</a>
+        <ul class="navbar-nav">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="departments.html">Departments</a></li>
+        </ul>
+        <div class="navbar-actions">
+            <a href="login.html" class="btn btn-ghost">Login</a>
+            <a href="patient-dashboard.html" class="btn btn-primary">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="section" style="padding-top: calc(var(--navbar-height) + 2rem); min-height: 100vh;">
+        <div class="container" style="max-width: 900px; margin: 0 auto; padding: 0 2rem;">
+            <div class="section-header">
+                <div class="section-badge"><i class="fas fa-calendar-plus"></i> Book Appointment</div>
+                <h2>Schedule Your Visit</h2>
+                <p>Follow the steps below to book your appointment</p>
+            </div>
+
+            <div class="booking-wizard">
+                <!-- Wizard Steps -->
+                <div class="wizard-steps">
+                    <div class="wizard-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Department</div>
+                    </div>
+                    <div class="wizard-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Doctor</div>
+                    </div>
+                    <div class="wizard-step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Date & Time</div>
+                    </div>
+                    <div class="wizard-step" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Confirm</div>
+                    </div>
+                </div>
+
+                <div class="wizard-content">
+                    <!-- Step 1: Select Department -->
+                    <div class="wizard-page" data-page="1">
+                        <h3 style="margin-bottom: 1.5rem;">Select Department</h3>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                            <div class="department-option" onclick="selectDepartment(this)" style="padding: 1.25rem; border: 2px solid var(--border); border-radius: var(--radius-lg); cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 48px; height: 48px; border-radius: var(--radius); background: var(--primary-bg); display: flex; align-items: center; justify-content: center; color: var(--primary);"><i class="fas fa-heartbeat"></i></div>
+                                <div><div style="font-weight: 600;">Cardiology</div><div style="font-size: 0.813rem; color: var(--text-secondary);">Heart care</div></div>
+                            </div>
+                            <div class="department-option" onclick="selectDepartment(this)" style="padding: 1.25rem; border: 2px solid var(--border); border-radius: var(--radius-lg); cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 48px; height: 48px; border-radius: var(--radius); background: var(--success-bg); display: flex; align-items: center; justify-content: center; color: var(--accent);"><i class="fas fa-brain"></i></div>
+                                <div><div style="font-weight: 600;">Neurology</div><div style="font-size: 0.813rem; color: var(--text-secondary);">Brain care</div></div>
+                            </div>
+                            <div class="department-option" onclick="selectDepartment(this)" style="padding: 1.25rem; border: 2px solid var(--border); border-radius: var(--radius-lg); cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 48px; height: 48px; border-radius: var(--radius); background: var(--warning-bg); display: flex; align-items: center; justify-content: center; color: var(--warning);"><i class="fas fa-bone"></i></div>
+                                <div><div style="font-weight: 600;">Orthopedics</div><div style="font-size: 0.813rem; color: var(--text-secondary);">Bone care</div></div>
+                            </div>
+                            <div class="department-option" onclick="selectDepartment(this)" style="padding: 1.25rem; border: 2px solid var(--border); border-radius: var(--radius-lg); cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 48px; height: 48px; border-radius: var(--radius); background: var(--danger-bg); display: flex; align-items: center; justify-content: center; color: var(--danger);"><i class="fas fa-child"></i></div>
+                                <div><div style="font-weight: 600;">Pediatrics</div><div style="font-size: 0.813rem; color: var(--text-secondary);">Child care</div></div>
+                            </div>
+                            <div class="department-option" onclick="selectDepartment(this)" style="padding: 1.25rem; border: 2px solid var(--border); border-radius: var(--radius-lg); cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 48px; height: 48px; border-radius: var(--radius); background: #F3E8FF; display: flex; align-items: center; justify-content: center; color: #9333EA;"><i class="fas fa-allergies"></i></div>
+                                <div><div style="font-weight: 600;">Dermatology</div><div style="font-size: 0.813rem; color: var(--text-secondary);">Skin care</div></div>
+                            </div>
+                            <div class="department-option" onclick="selectDepartment(this)" style="padding: 1.25rem; border: 2px solid var(--border); border-radius: var(--radius-lg); cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 48px; height: 48px; border-radius: var(--radius); background: #FCE7F3; display: flex; align-items: center; justify-content: center; color: #EC4899;"><i class="fas fa-stethoscope"></i></div>
+                                <div><div style="font-weight: 600;">General Medicine</div><div style="font-size: 0.813rem; color: var(--text-secondary);">Primary care</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Select Doctor -->
+                    <div class="wizard-page" data-page="2" style="display:none;">
+                        <h3 style="margin-bottom: 1.5rem;">Select Doctor</h3>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div class="doctor-option" onclick="selectDoctor(this)" style="padding: 1.25rem; border: 2px solid var(--border); border-radius: var(--radius-lg); cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">JS</div>
+                                <div style="flex:1;">
+                                    <div style="font-weight: 600;">Dr. John Smith</div>
+                                    <div style="font-size: 0.813rem; color: var(--primary);">Cardiologist</div>
+                                    <div style="font-size: 0.813rem; color: var(--text-secondary);">15 yrs experience | $500</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div style="color: var(--warning);"><i class="fas fa-star"></i> 4.8</div>
+                                    <span class="badge-status confirmed" style="margin-top: 0.25rem;">Available</span>
+                                </div>
+                            </div>
+                            <div class="doctor-option" onclick="selectDoctor(this)" style="padding: 1.25rem; border: 2px solid var(--border); border-radius: var(--radius-lg); cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #F59E0B, #D97706); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">SJ</div>
+                                <div style="flex:1;">
+                                    <div style="font-weight: 600;">Dr. Sarah Johnson</div>
+                                    <div style="font-size: 0.813rem; color: var(--primary);">Neurologist</div>
+                                    <div style="font-size: 0.813rem; color: var(--text-secondary);">12 yrs experience | $600</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div style="color: var(--warning);"><i class="fas fa-star"></i> 4.7</div>
+                                    <span class="badge-status confirmed" style="margin-top: 0.25rem;">Available</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Date & Time -->
+                    <div class="wizard-page" data-page="3" style="display:none;">
+                        <h3 style="margin-bottom: 1.5rem;">Select Date & Time</h3>
+                        <div class="form-group">
+                            <label>Select Date</label>
+                            <input type="date" class="form-control" id="apt-date" min="">
+                        </div>
+                        <div class="form-group">
+                            <label>Available Time Slots</label>
+                            <div class="time-slots-grid">
+                                <div class="time-slot" onclick="selectTimeSlot(this)">09:00 AM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">09:30 AM</div>
+                                <div class="time-slot selected" onclick="selectTimeSlot(this)">10:00 AM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">10:30 AM</div>
+                                <div class="time-slot unavailable">11:00 AM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">11:30 AM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">02:00 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">02:30 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">03:00 PM</div>
+                                <div class="time-slot unavailable">03:30 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">04:00 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">04:30 PM</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Reason for Visit</label>
+                            <textarea class="form-control" rows="3" placeholder="Describe your symptoms or reason for visit..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Confirmation -->
+                    <div class="wizard-page" data-page="4" style="display:none;">
+                        <h3 style="margin-bottom: 1.5rem;">Confirm Your Appointment</h3>
+                        <div style="background: var(--background); border-radius: var(--radius-lg); padding: 1.5rem; border: 1px solid var(--border-light);">
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-light);">
+                                <div style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">JS</div>
+                                <div>
+                                    <div style="font-weight: 600; font-size: 1.125rem;">Dr. John Smith</div>
+                                    <div style="color: var(--primary);">Cardiologist</div>
+                                </div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div style="padding: 1rem; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border-light);">
+                                    <div style="font-size: 0.813rem; color: var(--text-secondary); margin-bottom: 0.25rem;"><i class="fas fa-calendar"></i> Date</div>
+                                    <div style="font-weight: 600;">July 28, 2026</div>
+                                </div>
+                                <div style="padding: 1rem; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border-light);">
+                                    <div style="font-size: 0.813rem; color: var(--text-secondary); margin-bottom: 0.25rem;"><i class="fas fa-clock"></i> Time</div>
+                                    <div style="font-weight: 600;">10:00 AM</div>
+                                </div>
+                                <div style="padding: 1rem; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border-light);">
+                                    <div style="font-size: 0.813rem; color: var(--text-secondary); margin-bottom: 0.25rem;"><i class="fas fa-hospital"></i> Department</div>
+                                    <div style="font-weight: 600;">Cardiology</div>
+                                </div>
+                                <div style="padding: 1rem; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border-light);">
+                                    <div style="font-size: 0.813rem; color: var(--text-secondary); margin-bottom: 0.25rem;"><i class="fas fa-dollar-sign"></i> Fee</div>
+                                    <div style="font-weight: 600;">$500</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wizard Navigation -->
+                    <div class="wizard-nav">
+                        <button class="btn btn-secondary" id="prev-btn" style="display: none;" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button class="btn btn-primary" id="next-btn" onclick="nextStep()">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="toast-container" class="toast-container"></div>
+    <script src="../js/main.js"></script>
+    <script>
+        // Set min date to today (no past dates)
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        const todayStr = yyyy + '-' + mm + '-' + dd;
+        const maxDate = new Date(today);
+        maxDate.setDate(maxDate.getDate() + 30);
+        const maxStr = maxDate.getFullYear() + '-' + String(maxDate.getMonth()+1).padStart(2,'0') + '-' + String(maxDate.getDate()).padStart(2,'0');
+        const dateInput = document.getElementById('apt-date');
+        if (dateInput) {
+            dateInput.min = todayStr;
+            dateInput.max = maxStr;
+            dateInput.value = todayStr;
+        }
+
+        // Check URL params for doctor preselection
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('doctor')) {
+            const doctorId = params.get('doctor');
+            const deptId = params.get('dept');
+            if (doctorId) {
+                currentStep = 2;
+                document.querySelector('.wizard-step[data-step="1"]').classList.add('completed');
+                document.querySelector('.wizard-step[data-step="1"]').classList.remove('active');
+                document.querySelector('.wizard-step[data-step="2"]').classList.add('active');
+                updateWizardContent();
+                showToast('info', 'Doctor Selected', 'Please select a date and time to complete your booking.');
+            }
+        }
+
+        // Check for messages
+        if (params.get('success')) showToast('success', 'Success', params.get('success'));
+        if (params.get('error')) showToast('error', 'Error', params.get('error'));
+
+        // Time slot selection stores value
+        document.querySelectorAll('.time-slot:not(.unavailable)').forEach(slot => {
+            slot.addEventListener('click', function() {
+                document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                this.classList.add('selected');
+                this.dataset.time = this.textContent.trim();
+            });
+        });
+    </script>
+</body>
+</html>

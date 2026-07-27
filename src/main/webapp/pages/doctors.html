@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Doctors - MedCare Hospital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <a href="../index.html" class="navbar-brand"><i class="fas fa-heartbeat"></i> MedCare</a>
+        <ul class="navbar-nav">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="doctors.html" class="active">Doctors</a></li>
+            <li><a href="departments.html">Departments</a></li>
+        </ul>
+        <div class="navbar-actions">
+            <a href="login.html" class="btn btn-ghost">Login</a>
+            <a href="book-appointment.html" class="btn btn-primary">Book Appointment</a>
+        </div>
+    </nav>
+
+    <section class="section" style="padding-top: calc(var(--navbar-height) + 2rem);">
+        <div class="container" style="max-width:1280px;margin:0 auto;padding:0 2rem;">
+            <div class="section-header">
+                <div class="section-badge"><i class="fas fa-user-md"></i> Our Doctors</div>
+                <h2>Find Your Doctor</h2>
+                <p>Click on any doctor to book an appointment directly</p>
+            </div>
+
+            <div style="display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;align-items:center;background:var(--surface);padding:1.25rem;border-radius:var(--radius-lg);border:1px solid var(--border-light);">
+                <div class="search-box" style="flex:1;min-width:250px;">
+                    <input type="text" id="doctor-search" placeholder="Search doctors by name..." style="width:100%;" oninput="filterDoctors()">
+                    <i class="fas fa-search"></i>
+                </div>
+                <select class="form-control" id="dept-filter" style="width:auto;min-width:200px;" onchange="filterDoctors()">
+                    <option value="">All Departments</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Neurology">Neurology</option>
+                    <option value="Orthopedics">Orthopedics</option>
+                    <option value="Pediatrics">Pediatrics</option>
+                    <option value="Dermatology">Dermatology</option>
+                    <option value="Ophthalmology">Ophthalmology</option>
+                    <option value="General Medicine">General Medicine</option>
+                </select>
+            </div>
+
+            <div class="doctors-grid" id="doctors-grid">
+                <a href="book-appointment.html?doctor=1&dept=1" class="doctor-card" data-dept="Cardiology" style="text-decoration:none;color:inherit;">
+                    <div class="doctor-image"><i class="fas fa-user-md"></i><span class="availability-badge available">Available</span></div>
+                    <div class="doctor-info">
+                        <h4>Dr. John Smith</h4>
+                        <div class="specialization">Cardiologist</div>
+                        <p style="font-size:0.813rem;color:var(--text-secondary);margin-bottom:0.75rem;">MD Cardiology, Fellowship in Interventional Cardiology</p>
+                        <div class="doctor-meta"><span><i class="fas fa-briefcase"></i> 15 yrs</span><span class="rating"><i class="fas fa-star"></i> 4.8</span><span><i class="fas fa-dollar-sign"></i> $500</span></div>
+                        <div style="margin-bottom:1rem;"><span style="font-size:0.75rem;color:var(--text-secondary);"><i class="fas fa-clock"></i> Mon-Fri, 9:00 AM - 5:00 PM</span></div>
+                        <div class="doctor-actions"><span class="btn btn-primary btn-sm">Book Now</span><span class="btn btn-secondary btn-sm">View Profile</span></div>
+                    </div>
+                </a>
+                <a href="book-appointment.html?doctor=2&dept=2" class="doctor-card" data-dept="Neurology" style="text-decoration:none;color:inherit;">
+                    <div class="doctor-image"><i class="fas fa-user-md"></i><span class="availability-badge available">Available</span></div>
+                    <div class="doctor-info">
+                        <h4>Dr. Sarah Johnson</h4>
+                        <div class="specialization">Neurologist</div>
+                        <p style="font-size:0.813rem;color:var(--text-secondary);margin-bottom:0.75rem;">MD Neurology, Board Certified</p>
+                        <div class="doctor-meta"><span><i class="fas fa-briefcase"></i> 12 yrs</span><span class="rating"><i class="fas fa-star"></i> 4.7</span><span><i class="fas fa-dollar-sign"></i> $600</span></div>
+                        <div style="margin-bottom:1rem;"><span style="font-size:0.75rem;color:var(--text-secondary);"><i class="fas fa-clock"></i> Mon,Wed,Fri, 10:00 AM - 4:00 PM</span></div>
+                        <div class="doctor-actions"><span class="btn btn-primary btn-sm">Book Now</span><span class="btn btn-secondary btn-sm">View Profile</span></div>
+                    </div>
+                </a>
+                <a href="book-appointment.html?doctor=3&dept=3" class="doctor-card" data-dept="Orthopedics" style="text-decoration:none;color:inherit;">
+                    <div class="doctor-image"><i class="fas fa-user-md"></i><span class="availability-badge unavailable">On Leave</span></div>
+                    <div class="doctor-info">
+                        <h4>Dr. Michael Williams</h4>
+                        <div class="specialization">Orthopedic Surgeon</div>
+                        <p style="font-size:0.813rem;color:var(--text-secondary);margin-bottom:0.75rem;">MS Orthopedics, Fellowship in Joint Replacement</p>
+                        <div class="doctor-meta"><span><i class="fas fa-briefcase"></i> 10 yrs</span><span class="rating"><i class="fas fa-star"></i> 4.6</span><span><i class="fas fa-dollar-sign"></i> $550</span></div>
+                        <div style="margin-bottom:1rem;"><span style="font-size:0.75rem;color:var(--text-secondary);"><i class="fas fa-clock"></i> Tue,Thu,Sat, 8:00 AM - 2:00 PM</span></div>
+                        <div class="doctor-actions"><span class="btn btn-primary btn-sm">Book Now</span><span class="btn btn-secondary btn-sm">View Profile</span></div>
+                    </div>
+                </a>
+                <a href="book-appointment.html?doctor=4&dept=4" class="doctor-card" data-dept="Pediatrics" style="text-decoration:none;color:inherit;">
+                    <div class="doctor-image"><i class="fas fa-user-md"></i><span class="availability-badge available">Available</span></div>
+                    <div class="doctor-info">
+                        <h4>Dr. Emily Brown</h4>
+                        <div class="specialization">Pediatrician</div>
+                        <p style="font-size:0.813rem;color:var(--text-secondary);margin-bottom:0.75rem;">MD Pediatrics, Neonatology Fellowship</p>
+                        <div class="doctor-meta"><span><i class="fas fa-briefcase"></i> 8 yrs</span><span class="rating"><i class="fas fa-star"></i> 4.9</span><span><i class="fas fa-dollar-sign"></i> $400</span></div>
+                        <div style="margin-bottom:1rem;"><span style="font-size:0.75rem;color:var(--text-secondary);"><i class="fas fa-clock"></i> Mon-Fri, 9:00 AM - 6:00 PM</span></div>
+                        <div class="doctor-actions"><span class="btn btn-primary btn-sm">Book Now</span><span class="btn btn-secondary btn-sm">View Profile</span></div>
+                    </div>
+                </a>
+                <a href="book-appointment.html?doctor=5&dept=7" class="doctor-card" data-dept="General Medicine" style="text-decoration:none;color:inherit;">
+                    <div class="doctor-image"><i class="fas fa-user-md"></i><span class="availability-badge available">Available</span></div>
+                    <div class="doctor-info">
+                        <h4>Dr. David Davis</h4>
+                        <div class="specialization">General Physician</div>
+                        <p style="font-size:0.813rem;color:var(--text-secondary);margin-bottom:0.75rem;">MBBS, MD Internal Medicine</p>
+                        <div class="doctor-meta"><span><i class="fas fa-briefcase"></i> 20 yrs</span><span class="rating"><i class="fas fa-star"></i> 4.5</span><span><i class="fas fa-dollar-sign"></i> $300</span></div>
+                        <div style="margin-bottom:1rem;"><span style="font-size:0.75rem;color:var(--text-secondary);"><i class="fas fa-clock"></i> Mon-Sat, 7:00 AM - 7:00 PM</span></div>
+                        <div class="doctor-actions"><span class="btn btn-primary btn-sm">Book Now</span><span class="btn btn-secondary btn-sm">View Profile</span></div>
+                    </div>
+                </a>
+                <a href="book-appointment.html?doctor=6&dept=5" class="doctor-card" data-dept="Dermatology" style="text-decoration:none;color:inherit;">
+                    <div class="doctor-image"><i class="fas fa-user-md"></i><span class="availability-badge available">Available</span></div>
+                    <div class="doctor-info">
+                        <h4>Dr. Lisa Anderson</h4>
+                        <div class="specialization">Dermatologist</div>
+                        <p style="font-size:0.813rem;color:var(--text-secondary);margin-bottom:0.75rem;">MD Dermatology, Cosmetic Surgery Certified</p>
+                        <div class="doctor-meta"><span><i class="fas fa-briefcase"></i> 9 yrs</span><span class="rating"><i class="fas fa-star"></i> 4.8</span><span><i class="fas fa-dollar-sign"></i> $450</span></div>
+                        <div style="margin-bottom:1rem;"><span style="font-size:0.75rem;color:var(--text-secondary);"><i class="fas fa-clock"></i> Mon,Wed,Fri, 10:00 AM - 5:00 PM</span></div>
+                        <div class="doctor-actions"><span class="btn btn-primary btn-sm">Book Now</span><span class="btn btn-secondary btn-sm">View Profile</span></div>
+                    </div>
+                </a>
+                <a href="book-appointment.html?doctor=7&dept=1" class="doctor-card" data-dept="Cardiology" style="text-decoration:none;color:inherit;">
+                    <div class="doctor-image"><i class="fas fa-user-md"></i><span class="availability-badge available">Available</span></div>
+                    <div class="doctor-info">
+                        <h4>Dr. Maria Garcia</h4>
+                        <div class="specialization">Cardiologist</div>
+                        <p style="font-size:0.813rem;color:var(--text-secondary);margin-bottom:0.75rem;">MD Cardiology, Fellowship</p>
+                        <div class="doctor-meta"><span><i class="fas fa-briefcase"></i> 18 yrs</span><span class="rating"><i class="fas fa-star"></i> 4.9</span><span><i class="fas fa-dollar-sign"></i> $700</span></div>
+                        <div style="margin-bottom:1rem;"><span style="font-size:0.75rem;color:var(--text-secondary);"><i class="fas fa-clock"></i> Mon,Wed,Fri, 10:00 AM - 2:00 PM</span></div>
+                        <div class="doctor-actions"><span class="btn btn-primary btn-sm">Book Now</span><span class="btn btn-secondary btn-sm">View Profile</span></div>
+                    </div>
+                </a>
+                <a href="book-appointment.html?doctor=8&dept=6" class="doctor-card" data-dept="Ophthalmology" style="text-decoration:none;color:inherit;">
+                    <div class="doctor-image"><i class="fas fa-user-md"></i><span class="availability-badge available">Available</span></div>
+                    <div class="doctor-info">
+                        <h4>Dr. Jennifer Lee</h4>
+                        <div class="specialization">Ophthalmologist</div>
+                        <p style="font-size:0.813rem;color:var(--text-secondary);margin-bottom:0.75rem;">MD Ophthalmology</p>
+                        <div class="doctor-meta"><span><i class="fas fa-briefcase"></i> 14 yrs</span><span class="rating"><i class="fas fa-star"></i> 4.8</span><span><i class="fas fa-dollar-sign"></i> $500</span></div>
+                        <div style="margin-bottom:1rem;"><span style="font-size:0.75rem;color:var(--text-secondary);"><i class="fas fa-clock"></i> Tue,Thu,Sat, 10:00 AM - 4:00 PM</span></div>
+                        <div class="doctor-actions"><span class="btn btn-primary btn-sm">Book Now</span><span class="btn btn-secondary btn-sm">View Profile</span></div>
+                    </div>
+                </a>
+                <a href="book-appointment.html?doctor=9&dept=7" class="doctor-card" data-dept="General Medicine" style="text-decoration:none;color:inherit;">
+                    <div class="doctor-image"><i class="fas fa-user-md"></i><span class="availability-badge available">Available</span></div>
+                    <div class="doctor-info">
+                        <h4>Dr. Raj Patel</h4>
+                        <div class="specialization">General Physician</div>
+                        <p style="font-size:0.813rem;color:var(--text-secondary);margin-bottom:0.75rem;">MBBS, MD</p>
+                        <div class="doctor-meta"><span><i class="fas fa-briefcase"></i> 9 yrs</span><span class="rating"><i class="fas fa-star"></i> 4.6</span><span><i class="fas fa-dollar-sign"></i> $350</span></div>
+                        <div style="margin-bottom:1rem;"><span style="font-size:0.75rem;color:var(--text-secondary);"><i class="fas fa-clock"></i> Mon-Fri, 8:00 AM - 8:00 PM</span></div>
+                        <div class="doctor-actions"><span class="btn btn-primary btn-sm">Book Now</span><span class="btn btn-secondary btn-sm">View Profile</span></div>
+                    </div>
+                </a>
+                <a href="book-appointment.html?doctor=10&dept=2" class="doctor-card" data-dept="Neurology" style="text-decoration:none;color:inherit;">
+                    <div class="doctor-image"><i class="fas fa-user-md"></i><span class="availability-badge available">Available</span></div>
+                    <div class="doctor-info">
+                        <h4>Dr. James Kim</h4>
+                        <div class="specialization">Neurologist</div>
+                        <p style="font-size:0.813rem;color:var(--text-secondary);margin-bottom:0.75rem;">MD Neurology</p>
+                        <div class="doctor-meta"><span><i class="fas fa-briefcase"></i> 7 yrs</span><span class="rating"><i class="fas fa-star"></i> 4.8</span><span><i class="fas fa-dollar-sign"></i> $500</span></div>
+                        <div style="margin-bottom:1rem;"><span style="font-size:0.75rem;color:var(--text-secondary);"><i class="fas fa-clock"></i> Tue,Thu, 9:00 AM - 5:00 PM</span></div>
+                        <div class="doctor-actions"><span class="btn btn-primary btn-sm">Book Now</span><span class="btn btn-secondary btn-sm">View Profile</span></div>
+                    </div>
+                </a>
+                <a href="book-appointment.html?doctor=11&dept=3" class="doctor-card" data-dept="Orthopedics" style="text-decoration:none;color:inherit;">
+                    <div class="doctor-image"><i class="fas fa-user-md"></i><span class="availability-badge available">Available</span></div>
+                    <div class="doctor-info">
+                        <h4>Dr. Lisa Chen</h4>
+                        <div class="specialization">Orthopedic Surgeon</div>
+                        <p style="font-size:0.813rem;color:var(--text-secondary);margin-bottom:0.75rem;">MS Orthopedics</p>
+                        <div class="doctor-meta"><span><i class="fas fa-briefcase"></i> 13 yrs</span><span class="rating"><i class="fas fa-star"></i> 4.7</span><span><i class="fas fa-dollar-sign"></i> $600</span></div>
+                        <div style="margin-bottom:1rem;"><span style="font-size:0.75rem;color:var(--text-secondary);"><i class="fas fa-clock"></i> Mon,Tue,Wed, 8:00 AM - 3:00 PM</span></div>
+                        <div class="doctor-actions"><span class="btn btn-primary btn-sm">Book Now</span><span class="btn btn-secondary btn-sm">View Profile</span></div>
+                    </div>
+                </a>
+                <a href="book-appointment.html?doctor=12&dept=4" class="doctor-card" data-dept="Pediatrics" style="text-decoration:none;color:inherit;">
+                    <div class="doctor-image"><i class="fas fa-user-md"></i><span class="availability-badge available">Available</span></div>
+                    <div class="doctor-info">
+                        <h4>Dr. Robert Thompson</h4>
+                        <div class="specialization">Pediatrician</div>
+                        <p style="font-size:0.813rem;color:var(--text-secondary);margin-bottom:0.75rem;">MD Pediatrics</p>
+                        <div class="doctor-meta"><span><i class="fas fa-briefcase"></i> 6 yrs</span><span class="rating"><i class="fas fa-star"></i> 4.6</span><span><i class="fas fa-dollar-sign"></i> $400</span></div>
+                        <div style="margin-bottom:1rem;"><span style="font-size:0.75rem;color:var(--text-secondary);"><i class="fas fa-clock"></i> Mon-Fri, 9:00 AM - 6:00 PM</span></div>
+                        <div class="doctor-actions"><span class="btn btn-primary btn-sm">Book Now</span><span class="btn btn-secondary btn-sm">View Profile</span></div>
+                    </div>
+                </a>
+                <a href="book-appointment.html?doctor=13&dept=7" class="doctor-card" data-dept="General Medicine" style="text-decoration:none;color:inherit;">
+                    <div class="doctor-image"><i class="fas fa-user-md"></i><span class="availability-badge available">Available</span></div>
+                    <div class="doctor-info">
+                        <h4>Dr. Amanda Wilson</h4>
+                        <div class="specialization">General Physician</div>
+                        <p style="font-size:0.813rem;color:var(--text-secondary);margin-bottom:0.75rem;">MBBS, MD Internal Medicine</p>
+                        <div class="doctor-meta"><span><i class="fas fa-briefcase"></i> 25 yrs</span><span class="rating"><i class="fas fa-star"></i> 4.9</span><span><i class="fas fa-dollar-sign"></i> $400</span></div>
+                        <div style="margin-bottom:1rem;"><span style="font-size:0.75rem;color:var(--text-secondary);"><i class="fas fa-clock"></i> Mon-Sat, 7:00 AM - 7:00 PM</span></div>
+                        <div class="doctor-actions"><span class="btn btn-primary btn-sm">Book Now</span><span class="btn btn-secondary btn-sm">View Profile</span></div>
+                    </div>
+                </a>
+                <a href="book-appointment.html?doctor=14&dept=1" class="doctor-card" data-dept="Cardiology" style="text-decoration:none;color:inherit;">
+                    <div class="doctor-image"><i class="fas fa-user-md"></i><span class="availability-badge available">Available</span></div>
+                    <div class="doctor-info">
+                        <h4>Dr. Amit Kumar</h4>
+                        <div class="specialization">Cardiologist</div>
+                        <p style="font-size:0.813rem;color:var(--text-secondary);margin-bottom:0.75rem;">MD Cardiology, PhD</p>
+                        <div class="doctor-meta"><span><i class="fas fa-briefcase"></i> 22 yrs</span><span class="rating"><i class="fas fa-star"></i> 4.9</span><span><i class="fas fa-dollar-sign"></i> $800</span></div>
+                        <div style="margin-bottom:1rem;"><span style="font-size:0.75rem;color:var(--text-secondary);"><i class="fas fa-clock"></i> Mon,Wed, 9:00 AM - 1:00 PM</span></div>
+                        <div class="doctor-actions"><span class="btn btn-primary btn-sm">Book Now</span><span class="btn btn-secondary btn-sm">View Profile</span></div>
+                    </div>
+                </a>
+                <a href="book-appointment.html?doctor=15&dept=2" class="doctor-card" data-dept="Neurology" style="text-decoration:none;color:inherit;">
+                    <div class="doctor-image"><i class="fas fa-user-md"></i><span class="availability-badge available">Available</span></div>
+                    <div class="doctor-info">
+                        <h4>Dr. Sarah Moore</h4>
+                        <div class="specialization">Neurologist</div>
+                        <p style="font-size:0.813rem;color:var(--text-secondary);margin-bottom:0.75rem;">MD Neurology, PhD</p>
+                        <div class="doctor-meta"><span><i class="fas fa-briefcase"></i> 16 yrs</span><span class="rating"><i class="fas fa-star"></i> 4.8</span><span><i class="fas fa-dollar-sign"></i> $650</span></div>
+                        <div style="margin-bottom:1rem;"><span style="font-size:0.75rem;color:var(--text-secondary);"><i class="fas fa-clock"></i> Thu,Fri, 10:00 AM - 6:00 PM</span></div>
+                        <div class="doctor-actions"><span class="btn btn-primary btn-sm">Book Now</span><span class="btn btn-secondary btn-sm">View Profile</span></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div id="toast-container" class="toast-container"></div>
+    <script src="../js/main.js"></script>
+    <script>
+        function filterDoctors() {
+            const search = document.getElementById('doctor-search').value.toLowerCase();
+            const dept = document.getElementById('dept-filter').value;
+            document.querySelectorAll('.doctor-card').forEach(card => {
+                const name = card.querySelector('h4').textContent.toLowerCase();
+                const cardDept = card.dataset.dept;
+                card.style.display = (name.includes(search) && (!dept || cardDept === dept)) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

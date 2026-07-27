@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing - MedCare Hospital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div style="display:flex;align-items:center;gap:1rem;">
+            <button class="btn btn-ghost btn-icon" onclick="toggleMobileSidebar()"><i class="fas fa-bars"></i></button>
+            <a href="../index.html" class="navbar-brand"><i class="fas fa-heartbeat"></i> MedCare</a>
+        </div>
+        <div class="navbar-actions">
+            <button class="btn btn-ghost btn-icon" onclick="toggleDarkMode()"><i class="fas fa-moon"></i></button>
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+                <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#9333EA,#7C3AED);display:flex;align-items:center;justify-content:center;color:white;font-weight:600;">AU</div>
+                <div><div style="font-weight:600;font-size:0.875rem;">Admin User</div></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-menu">
+                <a href="admin-dashboard.html" class="menu-item"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a href="doctors.html" class="menu-item"><i class="fas fa-user-md"></i> Doctors</a>
+                <a href="patients.html" class="menu-item"><i class="fas fa-users"></i> Patients</a>
+                <a href="book-appointment.html" class="menu-item"><i class="fas fa-calendar-check"></i> Appointments</a>
+                <a href="medical-records.html" class="menu-item"><i class="fas fa-file-medical"></i> Medical Records</a>
+                <a href="billing.html" class="menu-item active"><i class="fas fa-file-invoice-dollar"></i> Billing</a>
+                <a href="reports.html" class="menu-item"><i class="fas fa-chart-bar"></i> Reports</a>
+                <a href="settings.html" class="menu-item"><i class="fas fa-cog"></i> Settings</a>
+                <a href="login.html" class="menu-item" style="color:var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Billing & Invoices</h1>
+                    <div class="breadcrumb"><a href="admin-dashboard.html">Dashboard</a><span class="separator">/</span><span class="current">Billing</span></div>
+                </div>
+                <button class="btn btn-primary" onclick="openModal('add-bill-modal')"><i class="fas fa-plus"></i> New Invoice</button>
+            </div>
+
+            <div class="dashboard-grid" style="margin-bottom:1.5rem;">
+                <div class="dash-card">
+                    <div class="card-header"><div class="card-icon green"><i class="fas fa-check-circle"></i></div></div>
+                    <h3>$42,500</h3><p>Total Collected</p>
+                </div>
+                <div class="dash-card">
+                    <div class="card-header"><div class="card-icon yellow"><i class="fas fa-clock"></i></div></div>
+                    <h3>$2,750</h3><p>Pending Amount</p>
+                </div>
+                <div class="dash-card">
+                    <div class="card-header"><div class="card-icon blue"><i class="fas fa-file-invoice"></i></div></div>
+                    <h3>156</h3><p>Total Invoices</p>
+                </div>
+                <div class="dash-card">
+                    <div class="card-header"><div class="card-icon red"><i class="fas fa-percentage"></i></div></div>
+                    <h3>94%</h3><p>Collection Rate</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Recent Invoices</h3>
+                    <div class="table-actions">
+                        <div class="search-box"><input type="text" placeholder="Search invoices..."><i class="fas fa-search"></i></div>
+                        <button class="btn btn-secondary btn-sm"><i class="fas fa-download"></i> Export</button>
+                    </div>
+                </div>
+                <table class="data-table">
+                    <thead><tr><th>Invoice #</th><th>Patient</th><th>Date</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>#INV-001</strong></td>
+                            <td><div class="table-user"><div class="avatar">AA</div><div class="user-info"><h5>Alice Anderson</h5></div></div></td>
+                            <td>Jul 27, 2026</td>
+                            <td><strong>$2,239.00</strong></td>
+                            <td><span class="badge-status paid">Paid</span></td>
+                            <td><button class="btn btn-ghost btn-sm" onclick="openModal('invoice-modal')"><i class="fas fa-eye"></i> View</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>#INV-002</strong></td>
+                            <td><div class="table-user"><div class="avatar">BM</div><div class="user-info"><h5>Bob Martinez</h5></div></div></td>
+                            <td>Jul 25, 2026</td>
+                            <td><strong>$660.00</strong></td>
+                            <td><span class="badge-status pending">Pending</span></td>
+                            <td><button class="btn btn-ghost btn-sm" onclick="openModal('invoice-modal')"><i class="fas fa-eye"></i> View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Invoice Preview Modal -->
+    <div class="modal-overlay" id="invoice-modal">
+        <div class="modal" style="max-width:700px;">
+            <div class="modal-header"><h3>Invoice #INV-001</h3><button class="modal-close" onclick="closeModal('invoice-modal')"><i class="fas fa-times"></i></button></div>
+            <div class="modal-body">
+                <div class="invoice" style="border:none;padding:0;">
+                    <div class="invoice-header">
+                        <div class="logo"><h2><i class="fas fa-heartbeat"></i> MedCare</h2><p style="color:var(--text-secondary);font-size:0.813rem;">123 Medical Center Drive<br>Phone: +1 234 567 890</p></div>
+                        <div class="invoice-info"><h3>INVOICE</h3><p style="font-size:0.875rem;color:var(--text-secondary);"><strong>Invoice #:</strong> INV-001<br><strong>Date:</strong> Jul 27, 2026<br><strong>Due:</strong> Jul 27, 2026</p></div>
+                    </div>
+                    <div style="margin-bottom:1.5rem;"><strong>Bill To:</strong><br>Alice Anderson<br>alice@email.com<br>876-543-2100</div>
+                    <table class="invoice-table">
+                        <thead><tr><th>Description</th><th>Amount</th></tr></thead>
+                        <tbody>
+                            <tr><td>Consultation Fee - Dr. Smith</td><td>$500.00</td></tr>
+                            <tr><td>Lab Tests (Blood, ECG, X-Ray)</td><td>$1,200.00</td></tr>
+                            <tr><td>Medications</td><td>$350.00</td></tr>
+                            <tr><td>Tax (10%)</td><td>$189.00</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="invoice-total">
+                        <div class="total-box">
+                            <div class="total-row"><span>Subtotal</span><span>$2,050.00</span></div>
+                            <div class="total-row"><span>Tax</span><span>$189.00</span></div>
+                            <div class="total-row grand-total"><span>Total</span><span>$2,239.00</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('invoice-modal')">Close</button>
+                <button class="btn btn-primary"><i class="fas fa-download"></i> Download PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    <script src="../js/main.js"></script>
+</body>
+</html>

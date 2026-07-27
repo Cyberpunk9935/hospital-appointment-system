@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCare Hospital - Premium Healthcare Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="navbar-brand">
+            <i class="fas fa-heartbeat"></i>
+            MedCare
+        </a>
+        <ul class="navbar-nav">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="pages/doctors.html">Doctors</a></li>
+            <li><a href="pages/departments.html">Departments</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="navbar-actions">
+            <a href="pages/login.html" class="btn btn-ghost">Login</a>
+            <a href="pages/register.html" class="btn btn-primary">Book Appointment</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container" style="display: flex; align-items: center; gap: 4rem; max-width: 1280px; margin: 0 auto; padding: 0 2rem;">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    Trusted by 50,000+ Patients
+                </div>
+                <h1>Your Health, Our <span>Priority</span></h1>
+                <p>Experience world-class healthcare with our team of expert doctors. Book appointments instantly, access medical records, and receive personalized care — all from one platform.</p>
+                <div class="hero-actions">
+                    <a href="pages/book-appointment.html" class="btn btn-primary btn-lg">
+                        <i class="fas fa-calendar-check"></i>
+                        Book Appointment
+                    </a>
+                    <a href="pages/doctors.html" class="btn btn-outline btn-lg">
+                        <i class="fas fa-user-md"></i>
+                        Find Doctor
+                    </a>
+                </div>
+                <div style="display: flex; align-items: center; gap: 2rem; margin-top: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <div style="display: flex;">
+                            <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #2563EB, #3B82F6); border: 2px solid white; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7rem; margin-right: -8px; z-index: 3;">JD</div>
+                            <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #10B981, #059669); border: 2px solid white; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7rem; margin-right: -8px; z-index: 2;">AK</div>
+                            <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #F59E0B, #D97706); border: 2px solid white; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7rem; z-index: 1;">MR</div>
+                        </div>
+                        <span style="font-size: 0.875rem; color: var(--text-secondary);">2,500+ Happy Patients</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.25rem;">
+                        <i class="fas fa-star" style="color: #F59E0B;"></i>
+                        <span style="font-weight: 600;">4.9</span>
+                        <span style="font-size: 0.875rem; color: var(--text-secondary);">Rating</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image" style="flex: 1; display: flex; justify-content: center;">
+                <div style="width: 480px; height: 480px; border-radius: 50%; background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(16,185,129,0.1)); display: flex; align-items: center; justify-content: center; position: relative;">
+                    <i class="fas fa-user-md" style="font-size: 12rem; color: var(--primary); opacity: 0.8;"></i>
+                    <div class="hero-shapes">
+                        <div class="hero-shape hero-shape-1"></div>
+                        <div class="hero-shape hero-shape-2"></div>
+                        <div class="hero-shape hero-shape-3"></div>
+                    </div>
+                    <!-- Floating cards -->
+                    <div style="position: absolute; top: 20%; right: -10%; background: white; border-radius: 16px; padding: 1rem 1.25rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 0.75rem; animation: float 6s ease-in-out infinite;">
+                        <div style="width: 40px; height: 40px; border-radius: 10px; background: #ECFDF5; display: flex; align-items: center; justify-content: center; color: #10B981;"><i class="fas fa-check"></i></div>
+                        <div><div style="font-weight: 600; font-size: 0.875rem;">Appointment</div><div style="font-size: 0.75rem; color: #64748B;">Confirmed</div></div>
+                    </div>
+                    <div style="position: absolute; bottom: 20%; left: -5%; background: white; border-radius: 16px; padding: 1rem 1.25rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 0.75rem; animation: float 6s ease-in-out infinite 2s;">
+                        <div style="width: 40px; height: 40px; border-radius: 10px; background: #EFF6FF; display: flex; align-items: center; justify-content: center; color: #2563EB;"><i class="fas fa-heart"></i></div>
+                        <div><div style="font-weight: 600; font-size: 0.875rem;">Health Score</div><div style="font-size: 0.75rem; color: #64748B;">98/100</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-shapes">
+            <div class="hero-shape hero-shape-1"></div>
+            <div class="hero-shape hero-shape-2"></div>
+            <div class="hero-shape hero-shape-3"></div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container" style="max-width: 1280px; margin: 0 auto; padding: 0 2rem;">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>150+</h3>
+                    <p>Expert Doctors</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>50K+</h3>
+                    <p>Happy Patients</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>100K+</h3>
+                    <p>Appointments</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>99%</h3>
+                    <p>Success Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section class="section" id="departments">
+        <div class="container" style="max-width: 1280px; margin: 0 auto; padding: 0 2rem;">
+            <div class="section-header">
+                <div class="section-badge"><i class="fas fa-hospital"></i> Our Departments</div>
+                <h2>Featured Departments</h2>
+                <p>Comprehensive healthcare services across multiple specialties with state-of-the-art facilities</p>
+            </div>
+            <div class="departments-grid">
+                <div class="department-card">
+                    <div class="icon"><i class="fas fa-heartbeat"></i></div>
+                    <h4>Cardiology</h4>
+                    <p>Expert heart care with advanced diagnostics</p>
+                </div>
+                <div class="department-card">
+                    <div class="icon"><i class="fas fa-brain"></i></div>
+                    <h4>Neurology</h4>
+                    <p>Complete brain and nervous system care</p>
+                </div>
+                <div class="department-card">
+                    <div class="icon"><i class="fas fa-bone"></i></div>
+                    <h4>Orthopedics</h4>
+                    <p>Advanced bone and joint treatments</p>
+                </div>
+                <div class="department-card">
+                    <div class="icon"><i class="fas fa-child"></i></div>
+                    <h4>Pediatrics</h4>
+                    <p>Specialized care for children</p>
+                </div>
+                <div class="department-card">
+                    <div class="icon"><i class="fas fa-allergies"></i></div>
+                    <h4>Dermatology</h4>
+                    <p>Expert skin and hair care solutions</p>
+                </div>
+                <div class="department-card">
+                    <div class="icon"><i class="fas fa-eye"></i></div>
+                    <h4>Ophthalmology</h4>
+                    <p>Complete eye care and surgery</p>
+                </div>
+                <div class="department-card">
+                    <div class="icon"><i class="fas fa-stethoscope"></i></div>
+                    <h4>General Medicine</h4>
+                    <p>Primary healthcare and wellness</p>
+                </div>
+                <div class="department-card">
+                    <div class="icon"><i class="fas fa-ambulance"></i></div>
+                    <h4>Emergency</h4>
+                    <p>24/7 critical emergency care</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="section" style="background: var(--background);">
+        <div class="container" style="max-width: 1280px; margin: 0 auto; padding: 0 2rem;">
+            <div class="section-header">
+                <div class="section-badge"><i class="fas fa-user-md"></i> Our Team</div>
+                <h2>Meet Our Doctors</h2>
+                <p>Highly qualified and experienced medical professionals dedicated to your health</p>
+            </div>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <i class="fas fa-user-md"></i>
+                        <span class="availability-badge available">Available</span>
+                    </div>
+                    <div class="doctor-info">
+                        <h4>Dr. John Smith</h4>
+                        <div class="specialization">Cardiologist</div>
+                        <div class="doctor-meta">
+                            <span><i class="fas fa-briefcase"></i> 15 yrs</span>
+                            <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                            <span><i class="fas fa-users"></i> 2.5K</span>
+                        </div>
+                        <div class="doctor-actions">
+                            <a href="pages/book-appointment.html" class="btn btn-primary btn-sm">Book Now</a>
+                            <a href="pages/doctors.html" class="btn btn-secondary btn-sm">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <i class="fas fa-user-md"></i>
+                        <span class="availability-badge available">Available</span>
+                    </div>
+                    <div class="doctor-info">
+                        <h4>Dr. Sarah Johnson</h4>
+                        <div class="specialization">Neurologist</div>
+                        <div class="doctor-meta">
+                            <span><i class="fas fa-briefcase"></i> 12 yrs</span>
+                            <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                            <span><i class="fas fa-users"></i> 1.8K</span>
+                        </div>
+                        <div class="doctor-actions">
+                            <a href="pages/book-appointment.html" class="btn btn-primary btn-sm">Book Now</a>
+                            <a href="pages/doctors.html" class="btn btn-secondary btn-sm">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <i class="fas fa-user-md"></i>
+                        <span class="availability-badge unavailable">On Leave</span>
+                    </div>
+                    <div class="doctor-info">
+                        <h4>Dr. Michael Williams</h4>
+                        <div class="specialization">Orthopedic Surgeon</div>
+                        <div class="doctor-meta">
+                            <span><i class="fas fa-briefcase"></i> 10 yrs</span>
+                            <span class="rating"><i class="fas fa-star"></i> 4.6</span>
+                            <span><i class="fas fa-users"></i> 1.2K</span>
+                        </div>
+                        <div class="doctor-actions">
+                            <a href="pages/book-appointment.html" class="btn btn-primary btn-sm">Book Now</a>
+                            <a href="pages/doctors.html" class="btn btn-secondary btn-sm">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <i class="fas fa-user-md"></i>
+                        <span class="availability-badge available">Available</span>
+                    </div>
+                    <div class="doctor-info">
+                        <h4>Dr. Emily Brown</h4>
+                        <div class="specialization">Pediatrician</div>
+                        <div class="doctor-meta">
+                            <span><i class="fas fa-briefcase"></i> 8 yrs</span>
+                            <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                            <span><i class="fas fa-users"></i> 3K</span>
+                        </div>
+                        <div class="doctor-actions">
+                            <a href="pages/book-appointment.html" class="btn btn-primary btn-sm">Book Now</a>
+                            <a href="pages/doctors.html" class="btn btn-secondary btn-sm">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="pages/doctors.html" class="btn btn-outline">View All Doctors <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section">
+        <div class="container" style="max-width: 1280px; margin: 0 auto; padding: 0 2rem;">
+            <div class="section-header">
+                <div class="section-badge"><i class="fas fa-quote-left"></i> Testimonials</div>
+                <h2>What Our Patients Say</h2>
+                <p>Real stories from real patients who trust MedCare for their healthcare needs</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p>"Exceptional care and professionalism. The doctors took time to explain everything and made me feel comfortable throughout the treatment."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">AJ</div>
+                        <div class="author-info">
+                            <h5>Alice Johnson</h5>
+                            <span><i class="fas fa-star" style="color: #F59E0B;"></i> 5.0 - Heart Surgery Patient</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p>"The online booking system is so convenient. I was able to schedule my appointment in seconds and received timely reminders."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar" style="background: linear-gradient(135deg, #F59E0B, #D97706);">BM</div>
+                        <div class="author-info">
+                            <h5>Bob Martinez</h5>
+                            <span><i class="fas fa-star" style="color: #F59E0B;"></i> 4.9 - Regular Patient</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p>"Best hospital experience ever. The staff is friendly, facilities are modern, and the treatment was effective. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="avatar" style="background: linear-gradient(135deg, #EF4444, #DC2626);">CT</div>
+                        <div class="author-info">
+                            <h5>Carol Taylor</h5>
+                            <span><i class="fas fa-star" style="color: #F59E0B;"></i> 5.0 - Orthopedic Patient</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" style="background: var(--background);">
+        <div class="container" style="max-width: 1280px; margin: 0 auto; padding: 0 2rem;">
+            <div class="section-header">
+                <div class="section-badge"><i class="fas fa-question-circle"></i> FAQ</div>
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions about our services and appointments</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item active">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>How do I book an appointment?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" style="max-height: 200px;">
+                        <p>You can book an appointment by clicking the "Book Appointment" button, selecting your preferred doctor, choosing a date and time, and confirming your booking. You'll receive a confirmation notification instantly.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>What are the hospital visiting hours?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our general visiting hours are from 8:00 AM to 8:00 PM daily. For ICU and critical care units, visiting hours are from 11:00 AM to 1:00 PM and 5:00 PM to 7:00 PM.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Do you accept insurance?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we accept most major insurance plans. Please contact our billing department or check with your insurance provider to confirm coverage before your visit.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Can I cancel or reschedule my appointment?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, you can cancel or reschedule your appointment up to 24 hours before the scheduled time. Log into your patient dashboard to manage your appointments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; text-align: center;">
+        <div class="container" style="max-width: 800px; margin: 0 auto; padding: 0 2rem;">
+            <h2 style="color: white; font-size: 2.5rem; margin-bottom: 1rem;">Ready to Take Control of Your Health?</h2>
+            <p style="opacity: 0.9; font-size: 1.125rem; margin-bottom: 2rem;">Join thousands of patients who trust MedCare for their healthcare needs. Book your appointment today.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="pages/book-appointment.html" class="btn btn-lg" style="background: white; color: var(--primary);">
+                    <i class="fas fa-calendar-check"></i> Book Appointment
+                </a>
+                <a href="tel:+1234567890" class="btn btn-lg" style="background: rgba(255,255,255,0.2); color: white; border: 2px solid rgba(255,255,255,0.3);">
+                    <i class="fas fa-phone"></i> Call Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container" style="max-width: 1280px; margin: 0 auto; padding: 0 2rem;">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3><i class="fas fa-heartbeat" style="color: var(--accent);"></i> MedCare</h3>
+                    <p>Providing world-class healthcare services with compassion and excellence. Your trusted partner in health and wellness.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="pages/doctors.html">Find Doctors</a></li>
+                        <li><a href="pages/departments.html">Departments</a></li>
+                        <li><a href="pages/book-appointment.html">Book Appointment</a></li>
+                        <li><a href="pages/patient-dashboard.html">Patient Portal</a></li>
+                        <li><a href="#">Health Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Departments</h4>
+                    <ul>
+                        <li><a href="#">Cardiology</a></li>
+                        <li><a href="#">Neurology</a></li>
+                        <li><a href="#">Orthopedics</a></li>
+                        <li><a href="#">Pediatrics</a></li>
+                        <li><a href="#">Dermatology</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt" style="width: 20px;"></i> 123 Medical Center Drive</a></li>
+                        <li><a href="tel:+1234567890"><i class="fas fa-phone" style="width: 20px;"></i> +1 (234) 567-890</a></li>
+                        <li><a href="mailto:info@medcare.com"><i class="fas fa-envelope" style="width: 20px;"></i> info@medcare.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock" style="width: 20px;"></i> 24/7 Emergency</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MedCare Hospital. All rights reserved.</p>
+                <div style="display: flex; gap: 1.5rem;">
+                    <a href="#" style="color: #94A3B8;">Privacy Policy</a>
+                    <a href="#" style="color: #94A3B8;">Terms of Service</a>
+                    <a href="#" style="color: #94A3B8;">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Records - MedCare Hospital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div style="display:flex;align-items:center;gap:1rem;">
+            <button class="btn btn-ghost btn-icon" onclick="toggleMobileSidebar()"><i class="fas fa-bars"></i></button>
+            <a href="../index.html" class="navbar-brand"><i class="fas fa-heartbeat"></i> MedCare</a>
+        </div>
+        <div class="navbar-actions">
+            <button class="btn btn-ghost btn-icon" onclick="toggleDarkMode()"><i class="fas fa-moon"></i></button>
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+                <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:600;">JS</div>
+                <div><div style="font-weight:600;font-size:0.875rem;">Dr. John Smith</div></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-menu">
+                <a href="doctor-dashboard.html" class="menu-item"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a href="book-appointment.html" class="menu-item"><i class="fas fa-calendar-check"></i> Appointments</a>
+                <a href="medical-records.html" class="menu-item active"><i class="fas fa-file-medical"></i> Medical Records</a>
+                <a href="patients.html" class="menu-item"><i class="fas fa-users"></i> Patients</a>
+                <a href="settings.html" class="menu-item"><i class="fas fa-cog"></i> Settings</a>
+                <a href="login.html" class="menu-item" style="color:var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Medical Records</h1>
+                    <div class="breadcrumb"><a href="doctor-dashboard.html">Dashboard</a><span class="separator">/</span><span class="current">Medical Records</span></div>
+                </div>
+                <button class="btn btn-primary" onclick="openModal('add-record-modal')"><i class="fas fa-plus"></i> New Record</button>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Patient Records</h3>
+                    <div class="table-actions">
+                        <div class="search-box"><input type="text" placeholder="Search records..."><i class="fas fa-search"></i></div>
+                        <button class="btn btn-secondary btn-sm"><i class="fas fa-filter"></i> Filter</button>
+                    </div>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Diagnosis</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><div class="table-user"><div class="avatar">AA</div><div class="user-info"><h5>Alice Anderson</h5><span>Patient ID: P001</span></div></div></td>
+                            <td>Dr. John Smith</td>
+                            <td>Jul 27, 2026</td>
+                            <td>Annual heart checkup - Normal</td>
+                            <td>
+                                <div style="display:flex;gap:0.5rem;">
+                                    <button class="btn btn-ghost btn-sm"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn btn-ghost btn-sm"><i class="fas fa-download"></i> PDF</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><div class="table-user"><div class="avatar">BM</div><div class="user-info"><h5>Bob Martinez</h5><span>Patient ID: P002</span></div></div></td>
+                            <td>Dr. Sarah Johnson</td>
+                            <td>Jul 25, 2026</td>
+                            <td>Migraine - Prescribed medication</td>
+                            <td>
+                                <div style="display:flex;gap:0.5rem;">
+                                    <button class="btn btn-ghost btn-sm"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn btn-ghost btn-sm"><i class="fas fa-download"></i> PDF</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="add-record-modal">
+        <div class="modal" style="max-width:600px;">
+            <div class="modal-header"><h3>New Medical Record</h3><button class="modal-close" onclick="closeModal('add-record-modal')"><i class="fas fa-times"></i></button></div>
+            <div class="modal-body">
+                <div class="form-group"><label>Patient</label><select class="form-control"><option>Alice Anderson</option><option>Bob Martinez</option><option>Carol Taylor</option></select></div>
+                <div class="form-group"><label>Diagnosis</label><input type="text" class="form-control" placeholder="Enter diagnosis"></div>
+                <div class="form-group"><label>Symptoms</label><textarea class="form-control" rows="2" placeholder="Describe symptoms"></textarea></div>
+                <div class="form-group"><label>Treatment</label><textarea class="form-control" rows="2" placeholder="Treatment plan"></textarea></div>
+                <div class="form-group"><label>Prescription</label><textarea class="form-control" rows="3" placeholder="Medicine name, dosage, frequency..."></textarea></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('add-record-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="closeModal('add-record-modal');showToast('success','Record Created','Medical record has been saved.');">Save Record</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    <script src="../js/main.js"></script>
+</body>
+</html>

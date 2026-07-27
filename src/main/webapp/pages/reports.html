@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - MedCare Hospital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div style="display:flex;align-items:center;gap:1rem;">
+            <button class="btn btn-ghost btn-icon" onclick="toggleMobileSidebar()"><i class="fas fa-bars"></i></button>
+            <a href="../index.html" class="navbar-brand"><i class="fas fa-heartbeat"></i> MedCare</a>
+        </div>
+        <div class="navbar-actions">
+            <button class="btn btn-ghost btn-icon" onclick="toggleDarkMode()"><i class="fas fa-moon"></i></button>
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+                <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#9333EA,#7C3AED);display:flex;align-items:center;justify-content:center;color:white;font-weight:600;">AU</div>
+                <div><div style="font-weight:600;font-size:0.875rem;">Admin User</div></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-menu">
+                <a href="admin-dashboard.html" class="menu-item"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a href="doctors.html" class="menu-item"><i class="fas fa-user-md"></i> Doctors</a>
+                <a href="patients.html" class="menu-item"><i class="fas fa-users"></i> Patients</a>
+                <a href="book-appointment.html" class="menu-item"><i class="fas fa-calendar-check"></i> Appointments</a>
+                <a href="medical-records.html" class="menu-item"><i class="fas fa-file-medical"></i> Medical Records</a>
+                <a href="billing.html" class="menu-item"><i class="fas fa-file-invoice-dollar"></i> Billing</a>
+                <a href="reports.html" class="menu-item active"><i class="fas fa-chart-bar"></i> Reports</a>
+                <a href="settings.html" class="menu-item"><i class="fas fa-cog"></i> Settings</a>
+                <a href="login.html" class="menu-item" style="color:var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Reports & Analytics</h1>
+                    <div class="breadcrumb"><a href="admin-dashboard.html">Dashboard</a><span class="separator">/</span><span class="current">Reports</span></div>
+                </div>
+                <div style="display:flex;gap:0.75rem;">
+                    <button class="btn btn-secondary"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                    <button class="btn btn-secondary"><i class="fas fa-file-excel"></i> Export Excel</button>
+                </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+                <div class="content-card">
+                    <div class="card-title"><span>Monthly Appointments</span></div>
+                    <div class="card-body"><div class="chart-container"><canvas id="monthlyAppointments"></canvas></div></div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span>Revenue Analytics</span></div>
+                    <div class="card-body"><div class="chart-container"><canvas id="revenueAnalytics"></canvas></div></div>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+                <div class="content-card">
+                    <div class="card-title"><span>Patient Growth</span></div>
+                    <div class="card-body"><div class="chart-container"><canvas id="patientGrowth"></canvas></div></div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span>Department Distribution</span></div>
+                    <div class="card-body"><div class="chart-container"><canvas id="deptDistribution"></canvas></div></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    <script src="../js/main.js"></script>
+    <script>
+        new Chart(document.getElementById('monthlyAppointments'), {
+            type: 'line', data: { labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul'], datasets: [{ label: 'Appointments', data: [320,380,350,420,480,520,580], borderColor: '#2563EB', backgroundColor: 'rgba(37,99,235,0.1)', fill: true, tension: 0.4 }] },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+        });
+        new Chart(document.getElementById('revenueAnalytics'), {
+            type: 'bar', data: { labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul'], datasets: [{ label: 'Revenue', data: [32000,38000,35000,42000,48000,52000,58000], backgroundColor: '#10B981', borderRadius: 8 }] },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+        });
+        new Chart(document.getElementById('patientGrowth'), {
+            type: 'line', data: { labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul'], datasets: [{ label: 'New Patients', data: [80,95,88,110,125,140,155], borderColor: '#F59E0B', backgroundColor: 'rgba(245,158,11,0.1)', fill: true, tension: 0.4 }] },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+        });
+        new Chart(document.getElementById('deptDistribution'), {
+            type: 'doughnut', data: { labels: ['Cardiology','Neurology','Orthopedics','Pediatrics','General'], datasets: [{ data: [25,18,15,22,20], backgroundColor: ['#2563EB','#10B981','#F59E0B','#EF4444','#8B5CF6'] }] },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '65%' }
+        });
+    </script>
+</body>
+</html>
